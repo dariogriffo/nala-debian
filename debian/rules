@@ -1,0 +1,34 @@
+#!/usr/bin/make -f
+# Debian's nala rules, upstream-cargo branch (upstream's own debian/rules
+# with DEB_BUILD_PROFILES=upstream-cargo): crates come from crates.io at the
+# versions in upstream's Cargo.lock, compiled with Rust stable from rustup
+# (the Dockerfile installs it), instead of Debian's librust-*-dev packages.
+# rust-apt links the suite's own libapt-pkg, so every suite builds its own .deb.
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export CARGO_HOME ?= $(CURDIR)/debian/cargo_home
+export CARGO_TARGET_DIR ?= $(CURDIR)/target
+export PATH := /opt/rust/cargo/bin:$(PATH)
+export RUSTUP_HOME ?= /opt/rust/rustup
+
+%:
+	dh $@
+
+# build.rs writes nala's man pages (section 8) into the build's OUT_DIR.
+override_dh_auto_build:
+	cargo build --locked --profile lto
+	rm -rf debian/cargo_out_dir
+	mkdir -p debian/cargo_out_dir
+	find $(CARGO_TARGET_DIR)/lto/build -path '*/out/*.8' -exec cp {} debian/cargo_out_dir/ \;
+
+# Upstream's suite runs in Debian's own build; here it would compile the
+# whole tree a second time per suite and architecture. Off.
+override_dh_auto_test:
+
+override_dh_auto_install:
+	install -Dm755 $(CARGO_TARGET_DIR)/lto/nala debian/nala/usr/bin/nala
+
+override_dh_auto_clean:
+	rm -rf debian/cargo_home debian/cargo_out_dir target
+
+override_dh_strip:
+	dh_strip --no-automatic-dbgsym

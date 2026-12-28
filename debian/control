@@ -1,0 +1,21 @@
+Source: nala
+Section: admin
+Priority: optional
+Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Build-Depends: debhelper-compat (= 13), ca-certificates, libapt-pkg-dev,
+ pkgconf, libssl-dev, dh-sequence-bash-completion
+Standards-Version: 4.7.0
+Homepage: https://gitlab.com/volian/nala
+Vcs-Browser: https://github.com/dariogriffo/nala-debian
+Rules-Requires-Root: no
+
+Package: nala
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, apt
+Description: Commandline frontend for the APT package manager
+ Nala is a frontend for the APT package manager. It keeps APT's package
+ semantics while presenting package operations in a clearer, more inspectable
+ format before changes are committed.
+ .
+ This build is compiled from upstream's tag with Rust stable and upstream's
+ Cargo.lock, linked against this release's own libapt-pkg.
