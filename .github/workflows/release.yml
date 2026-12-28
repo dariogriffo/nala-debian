@@ -108,6 +108,11 @@ jobs:
       - name: Build nala
         run: ./build_debian.sh ${{ inputs.nala_version }} ${{ inputs.build_version }} ${{ matrix.suite }} ${{ matrix.arch }}
 
+      # Install over the suite's own nala in a clean container and run a
+      # transaction, on the native runner of each architecture.
+      - name: Smoke-test nala
+        run: ./test_deb.sh nala_*.deb ${{ matrix.suite }}
+
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:

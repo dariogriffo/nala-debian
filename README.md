@@ -112,7 +112,8 @@ on a host of that architecture.
 ```
 
 `build_src.sh` creates each suite's source package; `build_debian.sh`
-compiles one suite's `.deb` from it.
+compiles one suite's `.deb` from it, and `test_deb.sh <deb> <suite>` installs it
+over the suite's own nala in a clean container and runs a transaction.
 
 ## Roadmap
 
