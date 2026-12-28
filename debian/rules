@@ -13,6 +13,13 @@ export RUSTUP_HOME ?= /opt/rust/rustup
 # the copies vendored in zstd-sys and liblzma-sys. (liblzma-sys finds the
 # system library by itself once liblzma-dev is installed.)
 export ZSTD_SYS_USE_PKG_CONFIG = 1
+# Where liblzma-sys does compile its own copy (the suite's liblzma is older
+# than 5.8), GNU ld would export that copy's lzma_* from the executable
+# because libapt-pkg references them, and libapt-pkg's own xz code would then
+# run on it instead of the suite's liblzma (lzma_write errors on jammy arm64).
+# Keep the static copies private. (amd64 links with rust-lld, which doesn't
+# export them anyway.)
+export RUSTFLAGS = -C link-arg=-Wl,--exclude-libs,ALL
 
 %:
 	dh $@

@@ -26,7 +26,8 @@ DEB=$1
 # Ubuntu ships nala in universe, which the minimal images may leave out.
 if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then
     sed -i 's/^Components: main.*/Components: main universe/' /etc/apt/sources.list.d/ubuntu.sources
-elif [ -f /etc/apt/sources.list ] && grep -q ubuntu /etc/apt/sources.list; then
+elif [ -f /etc/apt/sources.list ] && grep -q ubuntu /etc/apt/sources.list \
+        && ! grep -qE '^deb .* universe' /etc/apt/sources.list; then
     sed -i 's/ main restricted$/ main restricted universe/' /etc/apt/sources.list
 fi
 apt-get update -qq

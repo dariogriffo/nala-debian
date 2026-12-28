@@ -68,5 +68,14 @@ if [ ! -f "$DEB" ]; then
     echo "❌ Expected $(basename "$DEB"), got:"; ls "$CTX/out"
     exit 1
 fi
+# nala must not export the compression libraries it carries statically:
+# libapt-pkg would bind to them instead of the suite's own.
+mkdir "$CTX/x"
+dpkg-deb -x "$DEB" "$CTX/x"
+exported=$(nm -D --defined-only "$CTX/x/usr/bin/nala" | grep -cE ' (lzma_|ZSTD_|ZDICT_)' || true)
+if [ "$exported" -ne 0 ]; then
+    echo "❌ usr/bin/nala exports ${exported} lzma/zstd symbols"
+    exit 1
+fi
 cp "$DEB" "nala_${FULL_VERSION}_${ARCH}${SUFFIX}.deb"
 echo "  ✅ nala_${FULL_VERSION}_${ARCH}${SUFFIX}.deb"
