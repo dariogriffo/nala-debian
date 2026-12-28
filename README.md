@@ -54,7 +54,9 @@ Each suite gets its own build: nala links the suite's own libapt-pkg
 (libapt-pkg6.0 on Bookworm and Jammy, libapt-pkg6.0t64 on Noble,
 libapt-pkg7.0 on the rest)
 through the rust-apt crate. It is compiled from upstream's tag with Rust
-stable and upstream's Cargo.lock.
+stable and upstream's Cargo.lock, and like Debian's build it links the
+suite's libzstd, and its liblzma where that is 5.8 or newer (Trixie, Forky,
+Sid, Questing, Resolute, Stonking; the older suites get liblzma built in).
 
 Supported architectures:
 - amd64 (x86_64) - All supported distributions
