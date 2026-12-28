@@ -9,6 +9,10 @@ export CARGO_HOME ?= $(CURDIR)/debian/cargo_home
 export CARGO_TARGET_DIR ?= $(CURDIR)/target
 export PATH := /opt/rust/cargo/bin:$(PATH)
 export RUSTUP_HOME ?= /opt/rust/rustup
+# Link the suite's libzstd and liblzma, as Debian's nala does, instead of
+# the copies vendored in zstd-sys and liblzma-sys. (liblzma-sys finds the
+# system library by itself once liblzma-dev is installed.)
+export ZSTD_SYS_USE_PKG_CONFIG = 1
 
 %:
 	dh $@

@@ -3,7 +3,7 @@ Section: admin
 Priority: optional
 Maintainer: Dario Griffo <dariogriffo@gmail.com>
 Build-Depends: debhelper-compat (= 13), ca-certificates, libapt-pkg-dev,
- pkgconf, libssl-dev, dh-sequence-bash-completion
+ pkgconf, libssl-dev, libzstd-dev, liblzma-dev, dh-sequence-bash-completion
 Standards-Version: 4.7.0
 Homepage: https://gitlab.com/volian/nala
 Vcs-Browser: https://github.com/dariogriffo/nala-debian
